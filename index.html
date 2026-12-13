@@ -91,187 +91,668 @@ details input{margin-top:6px;font-size:.95rem}
 </details>
 </main>
 <script>
-const SP=`Plongeon catmarin|Gavia stellata
-Plongeon arctique|Gavia arctica
-Plongeon imbrin|Gavia immer
-Grèbe castagneux|Tachybaptus ruficollis
-Grèbe huppé|Podiceps cristatus
-Grèbe jougris|Podiceps grisegena
-Grèbe esclavon|Podiceps auritus
-Grèbe à cou noir|Podiceps nigricollis
-Fulmar boréal|Fulmarus glacialis
-Puffin des Baléares|Puffinus mauretanicus
-Fou de Bassan|Morus bassanus
-Grand Cormoran|Phalacrocorax carbo
-Cormoran huppé|Gulosus aristotelis
-Butor étoilé|Botaurus stellaris
-Héron cendré|Ardea cinerea
+const SP=`Accenteur alpin|Prunella collaris
+Accenteur montanelle|Prunella montanella
+Accenteur mouchet|Prunella modularis
+Agrobate roux|Cercotrichas galactotes
+Aigle botté|Hieraaetus pennatus
+Aigle criard|Clanga clanga
+Aigle de Bonelli|Aquila fasciata
+Aigle des steppes|Aquila nipalensis
+Aigle ibérique|Aquila adalberti
+Aigle impérial|Aquila heliaca
+Aigle pomarin|Clanga pomarina
+Aigle royal|Aquila chrysaetos
+Aigrette ardoisée|Egretta ardesiaca
+Aigrette des récifs|Egretta gularis
 Aigrette garzette|Egretta garzetta
-Grande Aigrette|Ardea alba
-Cigogne blanche|Ciconia ciconia
-Spatule blanche|Platalea leucorodia
-Cygne tuberculé|Cygnus olor
-Cygne de Bewick|Cygnus columbianus
-Cygne chanteur|Cygnus cygnus
-Oie cendrée|Anser anser
-Oie rieuse|Anser albifrons
-Oie des moissons|Anser fabalis
-Bernache cravant|Branta bernicla
-Bernache nonnette|Branta leucopsis
-Bernache du Canada|Branta canadensis
-Tadorne de Belon|Tadorna tadorna
-Canard siffleur|Mareca penelope
-Canard chipeau|Mareca strepera
-Sarcelle d'hiver|Anas crecca
-Canard colvert|Anas platyrhynchos
-Canard pilet|Anas acuta
-Sarcelle d'été|Spatula querquedula
-Canard souchet|Spatula clypeata
-Fuligule milouin|Aythya ferina
-Fuligule morillon|Aythya fuligula
-Fuligule milouinan|Aythya marila
-Eider à duvet|Somateria mollissima
-Harelde boréale|Clangula hyemalis
-Macreuse noire|Melanitta nigra
-Macreuse brune|Melanitta fusca
-Harle huppé|Mergus serrator
-Balbuzard pêcheur|Pandion haliaetus
-Bondrée apivore|Pernis apivorus
-Milan noir|Milvus migrans
-Milan royal|Milvus milvus
-Busard des roseaux|Circus aeruginosus
-Busard Saint-Martin|Circus cyaneus
-Épervier d'Europe|Accipiter nisus
-Buse variable|Buteo buteo
-Faucon crécerelle|Falco tinnunculus
-Faucon émerillon|Falco columbarius
-Faucon hobereau|Falco subbuteo
-Faucon pèlerin|Falco peregrinus
-Râle d'eau|Rallus aquaticus
-Poule d'eau|Gallinula chloropus
-Foulque macroule|Fulica atra
-Grue cendrée|Grus grus
-Huîtrier pie|Haematopus ostralegus
-Avocette élégante|Recurvirostra avosetta
-Grand Gravelot|Charadrius hiaticula
-Pluvier doré|Pluvialis apricaria
-Pluvier argenté|Pluvialis squatarola
-Vanneau huppé|Vanellus vanellus
-Bécasseau maubèche|Calidris canutus
-Bécasseau sanderling|Calidris alba
-Bécasseau variable|Calidris alpina
-Bécasseau minute|Calidris minuta
-Bécassine des marais|Gallinago gallinago
-Bécasse des bois|Scolopax rusticola
-Barge à queue noire|Limosa limosa
-Barge rousse|Limosa lapponica
-Courlis cendré|Numenius arquata
-Courlis corlieu|Numenius phaeopus
-Chevalier gambette|Tringa totanus
-Chevalier culblanc|Tringa ochropus
-Tournepierre à collier|Arenaria interpres
-Mouette rieuse|Chroicocephalus ridibundus
-Mouette mélanocéphale|Ichthyaetus melanocephalus
-Mouette pygmée|Hydrocoloeus minutus
-Mouette tridactyle|Rissa tridactyla
-Goéland brun|Larus fuscus
-Goéland argenté|Larus argentatus
-Goéland marin|Larus marinus
-Goéland cendré|Larus canus
-Sterne caugek|Thalasseus sandvicensis
-Sterne pierregarin|Sterna hirundo
-Guifette noire|Chlidonias niger
-Grand Labbe|Stercorarius skua
-Labbe parasite|Stercorarius parasiticus
-Guillemot de Troïl|Uria aalge
-Pingouin torda|Alca torda
-Macareux moine|Fratercula arctica
-Pigeon ramier|Columba palumbus
-Pigeon colombin|Columba oenas
-Tourterelle turque|Streptopelia decaocto
-Tourterelle des bois|Streptopelia turtur
-Coucou gris|Cuculus canorus
-Effraie des clochers|Tyto alba
-Chouette hulotte|Strix aluco
-Chouette chevêche|Athene noctua
-Hibou moyen-duc|Asio otus
-Hibou des marais|Asio flammeus
-Martinet noir|Apus apus
-Martin-pêcheur d'Europe|Alcedo atthis
-Pic épeiche|Dendrocopos major
-Pic vert|Picus viridis
+Albatros à sourcils noirs|Thalassarche melanophris
+Alouette calandre|Melanocorypha calandra
+Alouette calandrelle|Calandrella brachydactyla
+Alouette de Clot-Bey|Ammomanes deserti
+Alouette de Dupont|Chersophilus duponti
 Alouette des champs|Alauda arvensis
+Alouette haussecol|Eremophila alpestris
+Alouette leucoptère|Melanocorypha leucoptera
 Alouette lulu|Lullula arborea
-Hirondelle rustique|Hirundo rustica
-Hirondelle de fenêtre|Delichon urbicum
-Hirondelle de rivage|Riparia riparia
-Pipit farlouse|Anthus pratensis
-Pipit des arbres|Anthus trivialis
-Pipit spioncelle|Anthus spinoletta
-Pipit rousseline|Anthus campestris
+Alouette monticole|Melanocorypha yeltoniensis
+Alouette pispolette|Alaudala rufescens
+Astrild ondulé|Estrilda astrild
+Autour des palombes|Accipiter gentilis
+Avocette élégante|Recurvirostra avosetta
+Balbuzard pêcheur|Pandion haliaetus
+Barge hudsonienne|Limosa haemastica
+Barge rousse|Limosa lapponica
+Barge à queue noire|Limosa limosa
+Bec-croisé bifascié|Loxia leucoptera
+Bec-croisé des pins|Loxia pytyopsittacus
+Bec-croisé des sapins|Loxia curvirostra
+Bengali rouge|Amandava amandava
+Bergeronnette citrine|Motacilla citreola
+Bergeronnette de Béringie|Motacilla tschutschensis
+Bergeronnette des ruisseaux|Motacilla cinerea
 Bergeronnette grise|Motacilla alba
 Bergeronnette printanière|Motacilla flava
-Bergeronnette des ruisseaux|Motacilla cinerea
-Troglodyte mignon|Troglodytes troglodytes
-Accenteur mouchet|Prunella modularis
-Rougegorge familier|Erithacus rubecula
-Rossignol philomèle|Luscinia megarhynchos
-Gorgebleue à miroir|Luscinia svecica
-Rougequeue noir|Phoenicurus ochruros
-Rougequeue à front blanc|Phoenicurus phoenicurus
-Traquet motteux|Oenanthe oenanthe
-Tarier des prés|Saxicola rubetra
-Tarier pâtre|Saxicola rubicola
-Merle noir|Turdus merula
-Grive litorne|Turdus pilaris
-Grive musicienne|Turdus philomelos
-Grive mauvis|Turdus iliacus
-Grive draine|Turdus viscivorus
-Merle à plastron|Turdus torquatus
+Bernache cravant|Branta bernicla
+Bernache de Hutchins|Branta hutchinsii
+Bernache du Canada|Branta canadensis
+Bernache nonnette|Branta leucopsis
+Bernache à cou roux|Branta ruficollis
+Bernache à ventre pâle|Branta hrota
+Bihoreau gris|Nycticorax nycticorax
+Blongios nain|Ixobrychus minutus
+Bondrée apivore|Pernis apivorus
+Bouvreuil pivoine|Pyrrhula pyrrhula
+Bruant auréole|Emberiza aureola
+Bruant cendrillard|Emberiza caesia
+Bruant chanteur|Melospiza melodia
+Bruant de Sibérie|Emberiza rutila
+Bruant des neiges|Plectrophenax nivalis
+Bruant des roseaux|Emberiza schoeniclus
+Bruant fauve|Passerella iliaca
+Bruant fou|Emberiza cia
+Bruant jaune|Emberiza citrinella
+Bruant lapon|Calcarius lapponicus
+Bruant mélanocéphale|Emberiza melanocephala
+Bruant nain|Emberiza pusilla
+Bruant ortolan|Emberiza hortulana
+Bruant passerin|Passerina cyanea
+Bruant proyer|Emberiza calandra
+Bruant rustique|Emberiza rustica
+Bruant striolé|Emberiza striolata
+Bruant zizi|Emberiza cirlus
+Bruant à calotte blanche|Emberiza leucocephalos
+Bruant à couronne blanche|Zonotrichia leucophrys
+Bruant à gorge blanche|Zonotrichia albicollis
+Bruant à gorge noire|Spiza americana
+Bruant à tête rousse|Emberiza bruniceps
+Bruant élégant|Emberiza elegans
+Bulbul des jardins|Pycnonotus barbatus
+Bulbul orphée|Pycnonotus jocosus
+Busard Saint-Martin|Circus cyaneus
+Busard cendré|Circus pygargus
+Busard de Hudson|Circus hudsonius
+Busard des roseaux|Circus aeruginosus
+Busard pâle|Circus macrourus
+Buse féroce|Buteo rufinus
+Buse pattue|Buteo lagopus
+Buse variable|Buteo buteo
+Butor américain|Botaurus lentiginosus
+Butor étoilé|Botaurus stellaris
+Bécasse des bois|Scolopax rusticola
+Bécasseau cocorli|Calidris ferruginea
+Bécasseau d'Alaska|Calidris mauri
+Bécasseau de Baird|Calidris bairdii
+Bécasseau de Temminck|Calidris temminckii
+Bécasseau de l'Anadyr|Calidris tenuirostris
+Bécasseau falcinelle|Calidris falcinellus
+Bécasseau maubèche|Calidris canutus
+Bécasseau minuscule|Calidris minutilla
+Bécasseau minute|Calidris minuta
+Bécasseau roussâtre|Calidris subruficollis
+Bécasseau sanderling|Calidris alba
+Bécasseau semipalmé|Calidris pusilla
+Bécasseau spatule|Calidris pygmaea
+Bécasseau tacheté|Calidris melanotos
+Bécasseau variable|Calidris alpina
+Bécasseau violet|Calidris maritima
+Bécasseau à col roux|Calidris ruficollis
+Bécasseau à croupion blanc|Calidris fuscicollis
+Bécasseau à longs doigts|Calidris subminuta
+Bécassin roux|Limnodromus griseus
+Bécassin à long bec|Limnodromus scolopaceus
+Bécassine de Wilson|Gallinago delicata
+Bécassine des marais|Gallinago gallinago
+Bécassine double|Gallinago media
+Bécassine géante|Gallinago undulata
+Bécassine sourde|Lymnocryptes minimus
+Caille des blés|Coturnix coturnix
+Canard carolin|Aix sponsa
+Canard chipeau|Mareca strepera
+Canard colvert|Anas platyrhynchos
+Canard d'Amérique|Mareca americana
+Canard de Chiloé|Mareca sibilatrix
+Canard mandarin|Aix galericulata
+Canard noir|Anas rubripes
+Canard pilet|Anas acuta
+Canard siffleur|Mareca penelope
+Canard souchet|Spatula clypeata
+Canard à front blanc|Anas bahamensis
+Capucin à dos marron|Lonchura atricapilla
+Cardinal rouge|Cardinalis cardinalis
+Carouge à épaulettes|Agelaius phoeniceus
+Cassenoix moucheté|Nucifraga caryocatactes
+Chardonneret élégant|Carduelis carduelis
+Chevalier aboyeur|Tringa nebularia
+Chevalier arlequin|Tringa erythropus
+Chevalier bargette|Xenus cinereus
+Chevalier criard|Tringa melanoleuca
+Chevalier culblanc|Tringa ochropus
+Chevalier gambette|Tringa totanus
+Chevalier grivelé|Actitis macularius
+Chevalier guignette|Actitis hypoleucos
+Chevalier semipalmé|Tringa semipalmata
+Chevalier solitaire|Tringa solitaria
+Chevalier stagnatile|Tringa stagnatilis
+Chevalier sylvain|Tringa glareola
+Chevalier à pattes jaunes|Tringa flavipes
+Chevêchette d'Europe|Glaucidium passerinum
+Chocard à bec jaune|Pyrrhocorax graculus
+Choucas de Daourie|Coloeus dauuricus
+Choucas des tours|Coloeus monedula
+Chouette chevêche|Athene noctua
+Chouette de Tengmalm|Aegolius funereus
+Chouette de l'Oural|Strix uralensis
+Chouette hulotte|Strix aluco
+Chouette lapone|Strix nebulosa
+Chouette épervière|Surnia ulula
+Cigogne blanche|Ciconia ciconia
+Cigogne d'Abdim|Ciconia abdimii
+Cigogne noire|Ciconia nigra
+Cincle plongeur|Cinclus cinclus
+Circaète Jean-le-Blanc|Circaetus gallicus
 Cisticole des joncs|Cisticola juncidis
-Locustelle tachetée|Locustella naevia
-Phragmite des joncs|Acrocephalus schoenobaenus
-Rousserolle effarvatte|Acrocephalus scirpaceus
-Fauvette à tête noire|Sylvia atricapilla
+Cochevis huppé|Galerida cristata
+Colin de Virginie|Colinus virginianus
+Combattant varié|Calidris pugnax
+Conure veuve|Myiopsitta monachus
+Corbeau freux|Corvus frugilegus
+Corbeau pie|Corvus albus
+Cormoran de Vigors|Phalacrocorax lucidus
+Cormoran huppé|Gulosus aristotelis
+Cormoran pygmée|Microcarbo pygmaeus
+Corneille mantelée|Corvus cornix
+Corneille noire|Corvus corone
+Coucou geai|Clamator glandarius
+Coucou gris|Cuculus canorus
+Coucou à bec jaune|Coccyzus americanus
+Coucou à bec noir|Coccyzus erythropthalmus
+Courlis cendré|Numenius arquata
+Courlis corlieu|Numenius phaeopus
+Courlis esquimau|Numenius borealis
+Courlis nain|Numenius minutus
+Courlis à bec grêle|Numenius tenuirostris
+Courlis à long bec|Numenius americanus
+Courvite isabelle|Cursorius cursor
+Crabier chevelu|Ardeola ralloides
+Cratérope écaillé|Argya squamiceps
+Crave à bec rouge|Pyrrhocorax pyrrhocorax
+Cygne chanteur|Cygnus cygnus
+Cygne de Bewick|Cygnus columbianus
+Cygne noir|Cygnus atratus
+Cygne tuberculé|Cygnus olor
+Durbec des sapins|Pinicola enucleator
+Effraie des clochers|Tyto alba
+Eider de Steller|Polysticta stelleri
+Eider à duvet|Somateria mollissima
+Eider à tête grise|Somateria spectabilis
+Engoulevent d'Europe|Caprimulgus europaeus
+Engoulevent d'Égypte|Caprimulgus aegyptius
+Engoulevent à collier roux|Caprimulgus ruficollis
+Euplecte ignicolore|Euplectes orix
+Faisan de Colchide|Phasianus colchicus
+Faisan vénéré|Syrmaticus reevesii
+Faucon concolore|Falco concolor
+Faucon crécerelle|Falco tinnunculus
+Faucon crécerellette|Falco naumanni
+Faucon d'Éléonore|Falco eleonorae
+Faucon gerfaut|Falco rusticolus
+Faucon hobereau|Falco subbuteo
+Faucon kobez|Falco vespertinus
+Faucon lanier|Falco biarmicus
+Faucon pèlerin|Falco peregrinus
+Faucon sacre|Falco cherrug
+Faucon émerillon|Falco columbarius
+Fauvette babillarde|Curruca curruca
+Fauvette de Ménétries|Curruca mystacea
+Fauvette de Rüppell|Curruca ruppeli
 Fauvette des jardins|Sylvia borin
 Fauvette grisette|Curruca communis
-Pouillot véloce|Phylloscopus collybita
-Pouillot fitis|Phylloscopus trochilus
-Roitelet huppé|Regulus regulus
-Roitelet à triple bandeau|Regulus ignicapilla
-Gobemouche gris|Muscicapa striata
-Gobemouche noir|Ficedula hypoleuca
-Mésange bleue|Cyanistes caeruleus
-Mésange charbonnière|Parus major
-Mésange à longue queue|Aegithalos caudatus
-Mésange nonnette|Poecile palustris
-Mésange noire|Periparus ater
-Sittelle torchepot|Sitta europaea
-Grimpereau des jardins|Certhia brachydactyla
+Fauvette mélanocéphale|Curruca melanocephala
+Fauvette naine|Curruca nana
+Fauvette orphée|Curruca hortensis
+Fauvette passerinette|Curruca iberiae
+Fauvette pitchou|Curruca undata
+Fauvette sarde|Curruca sarda
+Fauvette à gorge blanche|Curruca minula
+Fauvette à lunettes|Curruca conspicillata
+Fauvette à tête noire|Sylvia atricapilla
+Fauvette épervière|Curruca nisoria
+Flamant rose|Phoenicopterus roseus
+Fou brun|Sula leucogaster
+Fou de Bassan|Morus bassanus
+Foulque macroule|Fulica atra
+Foulque à crête|Fulica cristata
+Fuligule milouin|Aythya ferina
+Fuligule milouinan|Aythya marila
+Fuligule morillon|Aythya fuligula
+Fuligule nyroca|Aythya nyroca
+Fuligule à bec cerclé|Aythya collaris
+Fuligule à dos blanc|Aythya valisineria
+Fuligule à tête noire|Aythya affinis
+Fulmar boréal|Fulmarus glacialis
+Ganga cata|Pterocles alchata
+Gangas unibande|Pterocles orientalis
+Garrot albéole|Bucephala albeola
+Garrot d'Islande|Bucephala islandica
+Garrot à œil d'or|Bucephala clangula
+Geai de Sibérie|Perisoreus infaustus
 Geai des chênes|Garrulus glandarius
-Pie bavarde|Pica pica
-Choucas des tours|Coloeus monedula
-Corneille noire|Corvus corone
+Glaréole à ailes noires|Glareola nordmanni
+Glaréole à collier|Glareola pratincola
+Gobemouche de Sibérie|Muscicapa sibirica
+Gobemouche de la Taïga|Ficedula albicilla
+Gobemouche gris|Muscicapa striata
+Gobemouche mugimaki|Ficedula mugimaki
+Gobemouche nain|Ficedula parva
+Gobemouche noir|Ficedula hypoleuca
+Gobemouche à collier|Ficedula albicollis
+Gobemouche à demi-collier|Ficedula semitorquata
+Gorgebleue à miroir|Luscinia svecica
+Goéland argenté|Larus argentatus
+Goéland bourgmestre|Larus hyperboreus
+Goéland brun|Larus fuscus
+Goéland cendré|Larus canus
+Goéland d'Amérique|Larus smithsonianus
+Goéland d'Arménie|Larus armenicus
+Goéland d'Audouin|Ichthyaetus audouinii
+Goéland de Delaware|Larus delawarensis
+Goéland ichthyaète|Ichthyaetus ichthyaetus
+Goéland leucophée|Larus michahellis
+Goéland marin|Larus marinus
+Goéland pontique|Larus cachinnans
+Goéland railleur|Chroicocephalus genei
+Goéland à ailes blanches|Larus glaucoides
 Grand Corbeau|Corvus corax
-Corbeau freux|Corvus frugilegus
-Étourneau sansonnet|Sturnus vulgaris
+Grand Cormoran|Phalacrocorax carbo
+Grand Gravelot|Charadrius hiaticula
+Grand Labbe|Stercorarius skua
+Grand Tétras|Tetrao urogallus
+Grand-duc d'Europe|Bubo bubo
+Grande Aigrette|Ardea alba
+Gravelot de Wilson|Anarhynchus wilsonia
+Gravelot kildir|Charadrius vociferus
+Gravelot mongol|Anarhynchus mongolus
+Gravelot semipalmé|Charadrius semipalmatus
+Gravelot à collier interrompu|Anarhynchus alexandrinus
+Grimpereau des bois|Certhia familiaris
+Grimpereau des jardins|Certhia brachydactyla
+Grive de Naumann|Turdus naumanni
+Grive de Sibérie|Geokichla sibirica
+Grive de l'Himalaya|Turdus atrogularis
+Grive des bois|Hylocichla mustelina
+Grive dorée|Zoothera aurea
+Grive draine|Turdus viscivorus
+Grive fauve|Catharus fuscescens
+Grive litorne|Turdus pilaris
+Grive mauvis|Turdus iliacus
+Grive musicienne|Turdus philomelos
+Grive obscure|Turdus obscurus
+Grive solitaire|Catharus guttatus
+Grive à ailes rousses|Turdus eunomus
+Grive à dos olive|Catharus ustulatus
+Grive à joues grises|Catharus minimus
+Gros-bec errant|Hesperiphona vespertina
+Grosbec casse-noyaux|Coccothraustes coccothraustes
+Grue cendrée|Grus grus
+Grue couronnée|Balearica pavonina
+Grue demoiselle|Anthropoides virgo
+Grèbe castagneux|Tachybaptus ruficollis
+Grèbe d'Amérique|Aechmophorus occidentalis
+Grèbe esclavon|Podiceps auritus
+Grèbe huppé|Podiceps cristatus
+Grèbe jougris|Podiceps grisegena
+Grèbe à bec bigarré|Podilymbus podiceps
+Grèbe à cou noir|Podiceps nigricollis
+Guifette leucoptère|Chlidonias leucopterus
+Guifette moustac|Chlidonias hybrida
+Guifette noire|Chlidonias niger
+Guillemot de Brünnich|Uria lomvia
+Guillemot de Troïl|Uria aalge
+Guillemot à miroir|Cepphus grylle
+Guêpier d'Europe|Merops apiaster
+Guêpier de Perse|Merops persicus
+Gypaète barbu|Gypaetus barbatus
+Gélinotte des bois|Tetrastes bonasia
+Harelde boréale|Clangula hyemalis
+Harfang des neiges|Bubo scandiacus
+Harle bièvre|Mergus merganser
+Harle huppé|Mergus serrator
+Harle piette|Mergellus albellus
+Hibou des marais|Asio flammeus
+Hibou moyen-duc|Asio otus
+Hibou petit-duc|Otus scops
+Hirondelle bicolore|Tachycineta bicolor
+Hirondelle de fenêtre|Delichon urbicum
+Hirondelle de rivage|Riparia riparia
+Hirondelle de rochers|Ptyonoprogne rupestris
+Hirondelle rousseline|Cecropis daurica
+Hirondelle rustique|Hirundo rustica
+Hirondelle à front blanc|Petrochelidon pyrrhonota
+Huppe fasciée|Upupa epops
+Huîtrier pie|Haematopus ostralegus
+Hypolaïs d'Upcher|Hippolais languida
+Hypolaïs ictérine|Hippolais icterina
+Hypolaïs olivâtre|Iduna caligata
+Hypolaïs polyglotte|Hippolais polyglotta
+Hypolaïs pâle|Iduna pallida
+Héron cendré|Ardea cinerea
+Héron garde-boeufs|Bubulcus ibis
+Héron pourpré|Ardea purpurea
+Héron strié|Butorides striata
+Ibis chauve|Geronticus eremita
+Ibis falcinelle|Plegadis falcinellus
+Ibis sacré|Threskiornis aethiopicus
+Inséparable à face rose|Agapornis roseicollis
+Jaseur boréal|Bombycilla garrulus
+Labbe de McCormick|Stercorarius maccormicki
+Labbe parasite|Stercorarius parasiticus
+Labbe pomarin|Stercorarius pomarinus
+Labbe à longue queue|Stercorarius longicaudus
+Lagopède alpin|Lagopus muta
+Lagopède des saules|Lagopus lagopus
+Linotte mélodieuse|Linaria cannabina
+Linotte à bec jaune|Linaria flavirostris
+Locustelle de Gray|Helopsaltes fasciolatus
+Locustelle de Pallas|Locustella certhiola
+Locustelle fluviatile|Locustella fluviatilis
+Locustelle lancéolée|Locustella lanceolata
+Locustelle luscinioïde|Locustella luscinioides
+Locustelle tachetée|Locustella naevia
+Loriot d'Europe|Oriolus oriolus
+Lusciniole à moustaches|Acrocephalus melanopogon
+Macareux cornu|Fratercula corniculata
+Macareux moine|Fratercula arctica
+Macreuse brune|Melanitta fusca
+Macreuse noire|Melanitta nigra
+Macreuse à ailes blanches|Melanitta deglandi
+Macreuse à front blanc|Melanitta perspicillata
+Mainate religieux|Gracula religiosa
+Marouette de Baillon|Zapornia pusilla
+Marouette ponctuée|Porzana porzana
+Marouette poussin|Zapornia parva
+Martin-chasseur de Smyrne|Halcyon smyrnensis
+Martin-pêcheur d'Europe|Alcedo atthis
+Martin-pêcheur pie|Ceryle rudis
+Martinet cafre|Apus caffer
+Martinet de Sibérie|Apus pacificus
+Martinet des palmiers|Cypsiurus parvus
+Martinet noir|Apus apus
+Martinet pâle|Apus pallidus
+Martinet unicolore|Apus unicolor
+Martinet à ventre blanc|Tachymarptis melba
+Martinet épineux|Hirundapus caudacutus
+Mergule nain|Alle alle
+Merle migrateur|Turdus migratorius
+Merle noir|Turdus merula
+Merle à plastron|Turdus torquatus
+Milan noir|Milvus migrans
+Milan royal|Milvus milvus
+Moineau cisalpin|Passer italiae
+Moineau de la mer Morte|Passer moabiticus
 Moineau domestique|Passer domesticus
+Moineau doré|Passer luteus
+Moineau espagnol|Passer hispaniolensis
 Moineau friquet|Passer montanus
+Moineau pâle|Passer simplex
+Moineau soulcie|Petronia petronia
+Monticole bleu|Monticola solitarius
+Monticole de roche|Monticola saxatilis
+Mouette atricille|Leucophaeus atricilla
+Mouette de Bonaparte|Chroicocephalus philadelphia
+Mouette de Franklin|Leucophaeus pipixcan
+Mouette de Sabine|Xema sabini
+Mouette ivoire|Pagophila eburnea
+Mouette mélanocéphale|Ichthyaetus melanocephalus
+Mouette pygmée|Hydrocoloeus minutus
+Mouette relique|Ichthyaetus relictus
+Mouette rieuse|Chroicocephalus ridibundus
+Mouette rosée|Rhodostethia rosea
+Mouette tridactyle|Rissa tridactyla
+Mouette à tête grise|Chroicocephalus cirrocephalus
+Mésange azurée|Cyanistes cyanus
+Mésange bleue|Cyanistes caeruleus
+Mésange boréale|Poecile montanus
+Mésange charbonnière|Parus major
+Mésange de Sibérie|Poecile cinctus
+Mésange huppée|Lophophanes cristatus
+Mésange lugubre|Poecile lugubris
+Mésange noire|Periparus ater
+Mésange nonnette|Poecile palustris
+Mésange à longue queue|Aegithalos caudatus
+Mésange à moustaches|Panurus biarmicus
+Nette rousse|Netta rufina
+Niverolle alpine|Montifringilla nivalis
+Océanite culblanc|Hydrobates leucorhous
+Océanite de Castro|Hydrobates castro
+Océanite de Wilson|Oceanites oceanicus
+Océanite tempête|Hydrobates pelagicus
+Oie cendrée|Anser anser
+Oie des moissons|Anser fabalis
+Oie des neiges|Anser caerulescens
+Oie empereur|Anser canagicus
+Oie naine|Anser erythropus
+Oie rieuse|Anser albifrons
+Oie à bec court|Anser brachyrhynchus
+Oriole de Baltimore|Icterus galbula
+Ouette d'Égypte|Alopochen aegyptiaca
+Outarde barbue|Otis tarda
+Outarde canepetière|Tetrax tetrax
+Outarde houbara|Chlamydotis undulata
+Padda de Java|Padda oryzivora
+Paruline couronnée|Seiurus aurocapilla
+Paruline flamboyante|Setophaga ruticilla
+Paruline masquée|Geothlypis trichas
+Paruline obscure|Leiothlypis peregrina
+Paruline rayée|Setophaga striata
+Paruline à croupion jaune|Setophaga coronata
+Perdrix bartavelle|Alectoris graeca
+Perdrix gambra|Alectoris barbara
+Perdrix grise|Perdix perdix
+Perdrix rouge|Alectoris rufa
+Perruche alexandre|Psittacula eupatria
+Perruche à collier|Psittacula krameri
+Petit Gravelot|Charadrius dubius
+Phalarope de Wilson|Phalaropus tricolor
+Phalarope à bec large|Phalaropus fulicarius
+Phalarope à bec étroit|Phalaropus lobatus
+Phragmite aquatique|Acrocephalus paludicola
+Phragmite d'Orient|Acrocephalus agricola
+Phragmite de Sibérie|Acrocephalus bistrigiceps
+Phragmite des joncs|Acrocephalus schoenobaenus
+Pic cendré|Picus canus
+Pic de Numidie|Picus vaillantii
+Pic de Syrie|Dendrocopos syriacus
+Pic maculé|Sphyrapicus varius
+Pic mar|Dendrocoptes medius
+Pic noir|Dryocopus martius
+Pic tridactyle|Picoides tridactylus
+Pic vert|Picus viridis
+Pic à dos blanc|Dendrocopos leucotos
+Pic épeiche|Dendrocopos major
+Pic épeichette|Dryobates minor
+Pie bavarde|Pica pica
+Pie bleue|Cyanopica cyanus
+Pie-grièche brune|Lanius cristatus
+Pie-grièche grise|Lanius excubitor
+Pie-grièche isabelle|Lanius isabellinus
+Pie-grièche masquée|Lanius nubicus
+Pie-grièche méridionale|Lanius meridionalis
+Pie-grièche à poitrine rose|Lanius minor
+Pie-grièche à tête rousse|Lanius senator
+Pie-grièche écorcheur|Lanius collurio
+Pigeon biset|Columba livia
+Pigeon colombin|Columba oenas
+Pigeon des lauriers|Columba junoniae
+Pigeon ramier|Columba palumbus
+Pigeon trocaz|Columba trocaz
+Pingouin torda|Alca torda
+Pinson bleu|Fringilla teydea
 Pinson des arbres|Fringilla coelebs
 Pinson du Nord|Fringilla montifringilla
-Verdier d'Europe|Chloris chloris
-Chardonneret élégant|Carduelis carduelis
-Tarin des aulnes|Spinus spinus
-Linotte mélodieuse|Linaria cannabina
+Pipit d'Amérique|Anthus rubescens
+Pipit de Berthelot|Anthus berthelotii
+Pipit de Godlewski|Anthus godlewskii
+Pipit de Richard|Anthus richardi
+Pipit de la Petchora|Anthus gustavi
+Pipit des arbres|Anthus trivialis
+Pipit farlouse|Anthus pratensis
+Pipit maritime|Anthus petrosus
+Pipit rousseline|Anthus campestris
+Pipit spioncelle|Anthus spinoletta
+Pipit à dos olive|Anthus hodgsoni
+Pipit à gorge rousse|Anthus cervinus
+Plongeon arctique|Gavia arctica
+Plongeon catmarin|Gavia stellata
+Plongeon imbrin|Gavia immer
+Plongeon à bec blanc|Gavia adamsii
+Pluvian fluviatile|Pluvianus aegyptius
+Pluvier argenté|Pluvialis squatarola
+Pluvier bronzé|Pluvialis dominica
+Pluvier de Leschenault|Anarhynchus leschenaultii
+Pluvier doré|Pluvialis apricaria
+Pluvier fauve|Pluvialis fulva
+Pluvier guignard|Charadrius morinellus
+Pouillot boréal|Phylloscopus borealis
+Pouillot brun|Phylloscopus fuscatus
+Pouillot de Bonelli|Phylloscopus bonelli
+Pouillot de Hume|Phylloscopus humei
+Pouillot de Pallas|Phylloscopus proregulus
+Pouillot de Schwarz|Phylloscopus schwarzi
+Pouillot de Sibérie|Phylloscopus tristis
+Pouillot fitis|Phylloscopus trochilus
+Pouillot ibérique|Phylloscopus ibericus
+Pouillot oriental|Phylloscopus orientalis
+Pouillot siffleur|Phylloscopus sibilatrix
+Pouillot verdâtre|Phylloscopus trochiloides
+Pouillot véloce|Phylloscopus collybita
+Pouillot à deux barres|Phylloscopus plumbeitarsus
+Pouillot à grands sourcils|Phylloscopus inornatus
+Pouillot à pattes claires|Phylloscopus tenellipes
+Poule d'eau|Gallinula chloropus
+Prinia gracile|Prinia gracilis
+Puffin cendré|Calonectris diomedea
+Puffin des Anglais|Puffinus puffinus
+Puffin des Baléares|Puffinus mauretanicus
+Puffin fuligineux|Ardenna grisea
+Puffin majeur|Ardenna gravis
+Puffin yelkouan|Puffinus yelkouan
+Pygargue de Pallas|Haliaeetus leucoryphus
+Pygargue à queue blanche|Haliaeetus albicilla
+Pélican blanc|Pelecanus onocrotalus
+Pélican frisé|Pelecanus crispus
+Quiscale bronzé|Quiscalus quiscula
+Roitelet des Canaries|Regulus teneriffae
+Roitelet huppé|Regulus regulus
+Roitelet à couronne rubis|Corthylio calendula
+Roitelet à triple bandeau|Regulus ignicapilla
+Rollier d'Abyssinie|Coracias abyssinicus
+Rollier d'Europe|Coracias garrulus
+Roselin cramoisi|Carpodacus erythrinus
+Roselin de Mongolie|Bucanetes mongolicus
+Roselin familier|Haemorhous mexicanus
+Roselin githagine|Bucanetes githagineus
+Roselin pourpré|Haemorhous purpureus
+Roselin à ailes roses|Rhodopechys sanguineus
+Rossignol calliope|Calliope calliope
+Rossignol philomèle|Luscinia megarhynchos
+Rossignol progné|Luscinia luscinia
+Rossignol siffleur|Larvivora sibilans
+Rougegorge de Sibérie|Tarsiger cyanurus
+Rougegorge familier|Erithacus rubecula
+Rougequeue d'Éversmann|Phoenicurus erythronotus
+Rougequeue de Güldenstädt|Phoenicurus erythrogastrus
+Rougequeue de Moussier|Phoenicurus moussieri
+Rougequeue noir|Phoenicurus ochruros
+Rougequeue à front blanc|Phoenicurus phoenicurus
+Rousserolle effarvatte|Acrocephalus scirpaceus
+Rousserolle isabelle|Iduna opaca
+Rousserolle turdoïde|Acrocephalus arundinaceus
+Rousserolle verderolle|Acrocephalus palustris
+Râle d'eau|Rallus aquaticus
+Râle des genêts|Crex crex
+Râle à jabot|Porzana carolina
+Rémiz penduline|Remiz pendulinus
+Sarcelle d'hiver|Anas crecca
+Sarcelle d'hiver américaine|Anas carolinensis
+Sarcelle d'été|Spatula querquedula
+Sarcelle marbrée|Marmaronetta angustirostris
+Sarcelle à ailes bleues|Spatula discors
+Serin cini|Serinus serinus
+Serin des Canaries|Serinus canaria
+Serin à front rouge|Serinus pusillus
+Sittelle de Corse|Sitta whiteheadi
+Sittelle de Neumayer|Sitta neumayer
+Sittelle torchepot|Sitta europaea
+Sizerin cabaret|Acanthis cabaret
 Sizerin flammé|Acanthis flammea
-Bouvreuil pivoine|Pyrrhula pyrrhula
-Grosbec casse-noyaux|Coccothraustes coccothraustes
-Bec-croisé des sapins|Loxia curvirostra
-Bruant jaune|Emberiza citrinella
-Bruant des roseaux|Emberiza schoeniclus
-Bruant proyer|Emberiza calandra
-Bruant des neiges|Plectrophenax nivalis
-Bruant lapon|Calcarius lapponicus`;
+Spatule blanche|Platalea leucorodia
+Starique de Cassin|Ptychoramphus aleuticus
+Sterne arctique|Sterna paradisaea
+Sterne bridée|Onychoprion anaethetus
+Sterne caspienne|Hydroprogne caspia
+Sterne caugek|Thalasseus sandvicensis
+Sterne de Dougall|Sterna dougallii
+Sterne de Forster|Sterna forsteri
+Sterne fuligineuse|Onychoprion fuscatus
+Sterne hansel|Gelochelidon nilotica
+Sterne naine|Sternula albifrons
+Sterne pierregarin|Sterna hirundo
+Sterne royale|Thalasseus maximus
+Sterne voyageuse|Thalasseus bengalensis
+Tadorne casarca|Tadorna ferruginea
+Tadorne de Belon|Tadorna tadorna
+Tadorne à tête grise|Tadorna cana
+Talève sultane|Porphyrio porphyrio
+Tangara écarlate|Piranga olivacea
+Tarier des prés|Saxicola rubetra
+Tarier pâtre|Saxicola rubicola
+Tarin des aulnes|Spinus spinus
+Tichodrome échelette|Tichodroma muraria
+Tisserin gendarme|Ploceus cucullatus
+Torcol fourmilier|Jynx torquilla
+Tournepierre à collier|Arenaria interpres
+Tourterelle des bois|Streptopelia turtur
+Tourterelle maillée|Spilopelia senegalensis
+Tourterelle orientale|Streptopelia orientalis
+Tourterelle rieuse|Streptopelia roseogrisea
+Tourterelle turque|Streptopelia decaocto
+Tourterelle à queue carrée|Oena capensis
+Traquet de Chypre|Oenanthe cypriaca
+Traquet de Finsch|Oenanthe finschii
+Traquet de Sibérie|Saxicola maurus
+Traquet des steppes|Oenanthe pleschanka
+Traquet du désert|Oenanthe deserti
+Traquet isabelle|Oenanthe isabellina
+Traquet motteux|Oenanthe oenanthe
+Traquet oreillard|Oenanthe hispanica
+Traquet rieur|Oenanthe leucura
+Traquet à tête blanche|Oenanthe leucopyga
+Troglodyte mignon|Troglodytes troglodytes
+Tétras lyre|Lyrurus tetrix
+Vacher à tête brune|Molothrus ater
+Vanneau huppé|Vanellus vanellus
+Vanneau sociable|Vanellus gregarius
+Vanneau à queue blanche|Vanellus leucurus
+Vanneau éperonné|Vanellus spinosus
+Vautour de Rüppell|Gyps rueppelli
+Vautour fauve|Gyps fulvus
+Vautour moine|Aegypius monachus
+Vautour percnoptère|Neophron percnopterus
+Venturon corse|Carduelis corsicana
+Venturon montagnard|Carduelis citrinella
+Verdier d'Europe|Chloris chloris
+Viréo aux yeux rouges|Vireo olivaceus
+Échasse blanche|Himantopus himantopus
+Élanion blanc|Elanus caeruleus
+Épervier d'Europe|Accipiter nisus
+Épervier à pieds courts|Accipiter brevipes
+Érismature rousse|Oxyura jamaicensis
+Érismature à tête blanche|Oxyura leucocephala
+Étourneau roselin|Pastor roseus
+Étourneau sansonnet|Sturnus vulgaris
+Étourneau unicolore|Sturnus unicolor
+Œdicnème criard|Burhinus oedicnemus`;
 const L=SP.split("\n").map(s=>{const[a,b]=s.split("|");return{fr:a,la:b}});
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[\u2019']/g," ").trim();
 const $=id=>document.getElementById(id);
@@ -284,9 +765,10 @@ function seg(id,k){$(id).addEventListener("click",e=>{const b=e.target.closest("
  [...b.parentNode.children].forEach(x=>x.setAttribute("aria-pressed",x===b));st[k]=b.dataset.v;if(cur)go(cur)})}
 seg("t","t");seg("qa","qa");seg("z","z");
 function card(x,label){const d=document.createElement("div");d.className="item";const t=document.createElement("div");const b=document.createElement("b");b.textContent=x.fr;const i=document.createElement("i");i.textContent=x.la||"nom hors liste";t.append(b,i);const bt=document.createElement("button");bt.textContent=label;bt.onclick=()=>go(x);d.append(t,bt);return d}
-function sug(){const v=norm($("q").value);const s=$("sug");s.innerHTML="";if(!v)return;
+function sug(){const v=norm($("q").value);const s=$("sug");s.innerHTML="";$("view").style.display="none";$("msg").textContent="";if(!v)return;
  L.filter(x=>norm(x.fr).includes(v)||norm(x.la).includes(v)).slice(0,8).forEach(x=>s.appendChild(card(x,"Sonagrammes")));
- const raw=$("q").value.trim();if(/^[A-Za-z]+ [a-z]+$/.test(raw))s.appendChild(card({fr:"Chercher « "+raw+" » tel quel",la:raw},"Ouvrir"))}
+ const raw=$("q").value.trim();if(/^[A-Za-z]+ [a-z]+$/.test(raw))s.appendChild(card({fr:raw,la:raw},"Chercher le nom latin"));
+ if(!s.children.length)$("msg").textContent="Espèce absente de la liste. Tape son nom latin (ex : Elanus caeruleus) puis appuie sur le bouton qui apparaît."}
 $("q").addEventListener("input",sug);
 function abs(u){if(!u)return"";const i=u.indexOf("/sounds/");if(i>=0)return"https://xeno-canto.org"+u.slice(i);
  if(u.startsWith("//"))return"https:"+u;return u.replace(/^http:/,"https:")}
@@ -296,11 +778,16 @@ function fallback(x){const p=[x.la];if(st.t)p.push("type:"+st.t);if(st.qa)p.push
 async function go(x){cur=x;const my=++tok;$("sug").innerHTML="";$("view").style.display="none";
  const key=K();if(!key){$("msg").innerHTML="Sans clé xeno-canto : <a href='"+fallback(x)+"' target='_blank' rel='noopener'>ouvrir la liste de sonagrammes de « "+x.fr.replace(/</g,"")+" » sur xeno-canto</a>.<br>Pour voir un sonagramme à la fois ici, ajoute ta clé gratuite (rubrique en bas).";return}
  $("msg").textContent="Recherche…";
- const p=['sp:"'+x.la.toLowerCase()+'"'];if(st.t)p.push("type:"+st.t);if(st.qa)p.push(st.qa);if(st.z)p.push(st.z);
- const u="https://xeno-canto.org/api/3/recordings?query="+encodeURIComponent(p.join(" "))+"&per_page=50&key="+encodeURIComponent(key);
- try{const r=await fetch(u);if(my!==tok)return;
+ const ALT={Curruca:["Sylvia"],Sylvia:["Curruca"],Mareca:["Anas"],Spatula:["Anas"],Anarhynchus:["Charadrius"],Chloris:["Carduelis"],Spinus:["Carduelis"],Linaria:["Carduelis"],Acanthis:["Carduelis"],Coloeus:["Corvus"],Gulosus:["Phalacrocorax"],Hydrocoloeus:["Larus"],Chroicocephalus:["Larus"],Ichthyaetus:["Larus"],Leucophaeus:["Larus"],Thalasseus:["Sterna"],Hydroprogne:["Sterna"],Gelochelidon:["Sterna"],Cyanistes:["Parus"],Poecile:["Parus"],Periparus:["Parus"],Lophophanes:["Parus"],Dendrocoptes:["Dendrocopos"],Dryobates:["Dendrocopos"],Spilopelia:["Streptopelia"],Tachymarptis:["Apus"],Ardenna:["Puffinus"],Hydrobates:["Oceanodroma"],Clanga:["Aquila"],Zapornia:["Porzana"],Iduna:["Hippolais"],Helopsaltes:["Locustella"],Calliope:["Luscinia"],Larvivora:["Luscinia"],Alaudala:["Calandrella"],Kuroda:[]};
+ const names=[x.la];const g=x.la.split(" ")[0];(ALT[g]||[]).forEach(a=>names.push(a+x.la.slice(g.length)));
+ let j=null;
+ try{for(const nm of names){
+  const p=['sp:"'+nm.toLowerCase()+'"'];if(st.t)p.push("type:"+st.t);if(st.qa)p.push(st.qa);if(st.z)p.push(st.z);
+  const u="https://xeno-canto.org/api/3/recordings?query="+encodeURIComponent(p.join(" "))+"&per_page=50&key="+encodeURIComponent(key);
+  const r=await fetch(u);if(my!==tok)return;
   if(!r.ok)throw new Error("HTTP "+r.status);
-  const j=await r.json();if(j.error){throw new Error((j.error.message||j.message||"erreur"))}
+  j=await r.json();if(j.error){throw new Error((j.error.message||j.message||"erreur"))}
+  if((j.recordings||[]).some(r=>r.sono))break}
   list=(j.recordings||[]).filter(r=>r.sono);idx=0;
   if(!list.length){$("msg").innerHTML="Aucun enregistrement. Essaie qualité « Toutes » ou zone « Europe ». <a href='"+fallback(x)+"' target='_blank' rel='noopener'>Voir sur xeno-canto</a>";return}
   $("msg").textContent="";show(x)
