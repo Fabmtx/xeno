@@ -41,10 +41,16 @@ audio{width:100%}
 #bbar button{border:0;border-radius:8px;background:var(--ac);color:#fff;padding:12px 16px;font-size:1.05rem}
 #bbar audio{flex:1;min-width:0}
 #bcnt{color:#bbb;font-size:.85rem;min-width:52px;text-align:center}
-#img{cursor:zoom-in}
+
 #isc{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:6px;background:#000;margin:8px 0}
 #iw{position:relative;width:max-content;min-width:100%}
 #img,#bimg{filter:grayscale(1)}
+.fax{position:sticky;left:0;float:left;width:34px;margin-right:-34px;z-index:2;pointer-events:none;overflow:hidden}
+#fax{height:240px}#bfax{height:100%}
+.fax span{position:absolute;left:3px;font-size:.72rem;line-height:1;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;transform:translateY(-50%)}
+.hl{position:absolute;left:0;right:0;height:0;border-top:1px dashed #ffd400;pointer-events:none;display:none}
+.vl{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed #ffd400;pointer-events:none;display:none}
+.tag{position:absolute;background:#ffd400;color:#000;font-size:.85rem;font-weight:600;padding:3px 7px;border-radius:5px;pointer-events:none;display:none;white-space:nowrap}
 .cur{position:absolute;top:0;bottom:0;left:0;width:2px;background:#ff3b30;box-shadow:0 0 3px #ff3b30;pointer-events:none}
 #bw{position:relative;height:100%;width:max-content;min-width:100%}
 #zoom{margin-top:6px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:8px;padding:9px 12px;font-size:.9rem;width:100%}
@@ -76,14 +82,14 @@ details input{margin-top:6px;font-size:.95rem}
 <div id="msg"></div>
 <div id="view">
 <div id="title"></div>
-<div id="isc"><div id="iw"><img id="img" alt="Sonagramme"><div class="cur" id="cur"></div></div></div>
+<div id="isc"><div id="iw"><div class="fax" id="fax"></div><img id="img" alt="Sonagramme"><div class="cur" id="cur"></div><div class="hl" id="hl"></div><div class="vl" id="vl"></div><div class="tag" id="tag"></div></div></div>
 <button id="zoom">Agrandir le sonagramme</button>
 <audio id="aud" controls preload="none"></audio>
 <div id="meta"></div>
 <div class="nav"><button id="prev">&#9664;</button><span id="cnt"></span><button id="next">&#9654;</button></div>
 <div class="foot"><a id="xc" href="#" target="_blank" rel="noopener">Fiche de cet enregistrement sur xeno-canto</a></div>
 </div>
-<div id="big"><div id="bsc"><div id="bw"><img id="bimg" alt="Sonagramme en grand"><div class="cur" id="bcur"></div></div></div>
+<div id="big"><div id="bsc"><div id="bw"><div class="fax" id="bfax"></div><img id="bimg" alt="Sonagramme en grand"><div class="cur" id="bcur"></div><div class="hl" id="bhl"></div><div class="vl" id="bvl"></div><div class="tag" id="btag"></div></div></div>
 <div id="bbar"><button id="bprev">&#9664;</button><span id="bcnt"></span><button id="bnext">&#9654;</button><audio id="baud" controls preload="none"></audio><button id="bclose">&#10005;</button></div></div>
 <details id="set"><summary>Clé xeno-canto (facultative)</summary>
 <div>Facultative : avec une clé gratuite (compte xeno-canto, e-mail vérifié), un seul sonagramme s'affiche ici. Sans clé, un lien ouvre xeno-canto. La clé reste sur cet appareil.</div>
@@ -794,7 +800,7 @@ async function go(x){cur=x;const my=++tok;$("sug").innerHTML="";$("view").style.
  }catch(e){if(my!==tok)return;$("msg").innerHTML="Recherche impossible ("+String(e.message).replace(/</g,"")+"). Vérifie la clé. <a href='"+fallback(x)+"' target='_blank' rel='noopener'>Ouvrir sur xeno-canto</a>"}}
 function show(x){const r=list[idx];$("view").style.display="block";
  $("title").innerHTML="";$("title").append(x.fr);const i=document.createElement("i");i.textContent=x.la;$("title").append(i);
- const s=r.sono||{};$("img").src=abs(s.full||s.large||s.med||s.small);$("cur").style.left="0";$("isc").scrollLeft=0;$("bcur").style.left="0";
+ const s=r.sono||{};$("img").src=abs(s.full||s.large||s.med||s.small);$("cur").style.left="0";clearMeasure();axis();$("isc").scrollLeft=0;$("bcur").style.left="0";
  const a=$("aud");a.pause();a.src=fileUrl(r.file);
  $("meta").textContent=[r.type,"qualité "+r.q,r.cnt,r.loc,r.date,r.rec].filter(Boolean).join(" · ");
  $("cnt").textContent=(idx+1)+" / "+list.length;
@@ -822,8 +828,21 @@ function mkFollow(au,sc,wr){let hold=0;["touchstart","wheel","mousedown"].forEac
  let on=false;const lp=()=>{follow();if(on)requestAnimationFrame(lp)};
  au.addEventListener("play",()=>{on=true;lp()});["pause","ended"].forEach(ev=>au.addEventListener(ev,()=>{on=false}))}
 mkFollow($("baud"),$("bsc"),$("bw"));mkFollow($("aud"),$("isc"),$("iw"));
-$("bimg").addEventListener("click",e=>{const r=$("bimg").getBoundingClientRect();const d=durOf($("baud"));if(!d)return;
- $("baud").currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*d;$("baud").play().catch(()=>{})});
+
+let FM=24;const SPF=0.84; // le sonagramme occupe les 84 % du haut de l'image (0 Hz à 84 %), la forme d'onde le reste // réglage : fréquence max (kHz) en haut de l'image, marges haut/bas (fraction de la hauteur)
+function axis(){const smp=+(list[idx]||{}).smp;FM=smp>48000?smp/2000:24;
+ ["fax","bfax"].forEach(id=>{const el=$(id);el.innerHTML="";const step=FM>30?4:2;for(let k=step;k<FM;k+=step){const sp=document.createElement("span");sp.textContent=k+"k";sp.style.top=(100*SPF*(1-k/FM))+"%";el.appendChild(sp)}})}
+function measure(img,au,hl,vl,tag){img.addEventListener("click",e=>{const r=img.getBoundingClientRect();
+ const fy=(e.clientY-r.top)/r.height,fx=(e.clientX-r.left)/r.width;
+ const inSp=fy<=SPF;let f=FM*(1-fy/SPF);f=Math.max(0,Math.min(FM,f));
+ const d=durOf(au),t=d?Math.max(0,Math.min(1,fx))*d:null;
+ const wr=img.parentNode;hl.style.display=vl.style.display=tag.style.display="block";
+ hl.style.top=(fy*r.height)+"px";vl.style.left=(fx*r.width)+"px";
+ tag.textContent=(inSp?f.toFixed(1).replace(".",",")+" kHz":"forme d'onde")+(t!==null?" · "+t.toFixed(1).replace(".",",")+" s":"");
+ const w=wr.getBoundingClientRect();let lx=fx*r.width+8;if(lx>w.width-130)lx=fx*r.width-130;
+ tag.style.left=Math.max(2,lx)+"px";tag.style.top=Math.max(2,Math.min(r.height-26,fy*r.height-28))+"px"})}
+measure($("bimg"),$("baud"),$("bhl"),$("bvl"),$("btag"));
+function clearMeasure(){["hl","vl","tag","bhl","bvl","btag"].forEach(i=>$(i).style.display="none")}
 let sx=null;$("img").addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
 $("img").addEventListener("touchend",e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)step(d<0?1:-1)});
 </script>
