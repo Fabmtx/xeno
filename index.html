@@ -31,7 +31,7 @@ input[type=text]{width:100%;font-size:1.1rem;padding:11px;border:1px solid var(-
 #view{display:none;margin-top:10px;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px}
 #title{font-weight:600}
 #title i{font-weight:400;color:var(--mut);font-size:.88rem;margin-left:6px}
-#img{width:100%;display:block;background:#000;border-radius:6px;margin:8px 0;min-height:120px;object-fit:contain}
+#img{height:240px;width:auto;min-width:100%;max-width:none;display:block;object-fit:fill}
 audio{width:100%}
 #big{display:none;position:fixed;inset:0;z-index:10;background:#000;flex-direction:column}
 #big.on{display:flex}
@@ -42,6 +42,11 @@ audio{width:100%}
 #bbar audio{flex:1;min-width:0}
 #bcnt{color:#bbb;font-size:.85rem;min-width:52px;text-align:center}
 #img{cursor:zoom-in}
+#isc{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:6px;background:#000;margin:8px 0}
+#iw{position:relative;width:max-content;min-width:100%}
+#img,#bimg{filter:grayscale(1)}
+.cur{position:absolute;top:0;bottom:0;left:0;width:2px;background:#ff3b30;box-shadow:0 0 3px #ff3b30;pointer-events:none}
+#bw{position:relative;height:100%;width:max-content;min-width:100%}
 #zoom{margin-top:6px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:8px;padding:9px 12px;font-size:.9rem;width:100%}
 #meta{color:var(--mut);font-size:.85rem;margin:6px 0}
 .nav{display:flex;gap:8px;align-items:center;margin-top:8px}
@@ -71,14 +76,14 @@ details input{margin-top:6px;font-size:.95rem}
 <div id="msg"></div>
 <div id="view">
 <div id="title"></div>
-<img id="img" alt="Sonagramme">
+<div id="isc"><div id="iw"><img id="img" alt="Sonagramme"><div class="cur" id="cur"></div></div></div>
 <button id="zoom">Agrandir le sonagramme</button>
 <audio id="aud" controls preload="none"></audio>
 <div id="meta"></div>
 <div class="nav"><button id="prev">&#9664;</button><span id="cnt"></span><button id="next">&#9654;</button></div>
 <div class="foot"><a id="xc" href="#" target="_blank" rel="noopener">Fiche de cet enregistrement sur xeno-canto</a></div>
 </div>
-<div id="big"><div id="bsc"><img id="bimg" alt="Sonagramme en grand"></div>
+<div id="big"><div id="bsc"><div id="bw"><img id="bimg" alt="Sonagramme en grand"><div class="cur" id="bcur"></div></div></div>
 <div id="bbar"><button id="bprev">&#9664;</button><span id="bcnt"></span><button id="bnext">&#9654;</button><audio id="baud" controls preload="none"></audio><button id="bclose">&#10005;</button></div></div>
 <details id="set"><summary>Clé xeno-canto (facultative)</summary>
 <div>Facultative : avec une clé gratuite (compte xeno-canto, e-mail vérifié), un seul sonagramme s'affiche ici. Sans clé, un lien ouvre xeno-canto. La clé reste sur cet appareil.</div>
@@ -302,13 +307,13 @@ async function go(x){cur=x;const my=++tok;$("sug").innerHTML="";$("view").style.
  }catch(e){if(my!==tok)return;$("msg").innerHTML="Recherche impossible ("+String(e.message).replace(/</g,"")+"). Vérifie la clé. <a href='"+fallback(x)+"' target='_blank' rel='noopener'>Ouvrir sur xeno-canto</a>"}}
 function show(x){const r=list[idx];$("view").style.display="block";
  $("title").innerHTML="";$("title").append(x.fr);const i=document.createElement("i");i.textContent=x.la;$("title").append(i);
- const s=r.sono||{};$("img").src=abs(s.med||s.large||s.small||s.full);
+ const s=r.sono||{};$("img").src=abs(s.full||s.large||s.med||s.small);$("cur").style.left="0";$("isc").scrollLeft=0;$("bcur").style.left="0";
  const a=$("aud");a.pause();a.src=fileUrl(r.file);
  $("meta").textContent=[r.type,"qualité "+r.q,r.cnt,r.loc,r.date,r.rec].filter(Boolean).join(" · ");
  $("cnt").textContent=(idx+1)+" / "+list.length;
  $("xc").href=r.url?fileUrl(r.url):"https://xeno-canto.org/"+r.id;
  if($("big").classList.contains("on"))fillBig();
- const n=list[(idx+1)%list.length];if(n&&n.sono){new Image().src=abs(n.sono.med||n.sono.small)}}
+ const n=list[(idx+1)%list.length];if(n&&n.sono){new Image().src=abs(n.sono.full||n.sono.med||n.sono.small)}}
 function step(d){if(!list.length)return;idx=(idx+d+list.length)%list.length;show(cur)}
 $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
 function fillBig(){const r=list[idx],q=r.sono||{};$("bimg").src=abs(q.full||q.large||q.med||q.small);
@@ -318,6 +323,20 @@ function closeBig(){$("big").classList.remove("on");$("baud").pause()}
 $("zoom").onclick=openBig;$("img").onclick=openBig;$("bclose").onclick=closeBig;
 $("bprev").onclick=()=>step(-1);$("bnext").onclick=()=>step(1);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeBig()});
+function durOf(a){const d=a.duration;if(isFinite(d)&&d>0)return d;const m=/^(\d+):(\d+)/.exec((list[idx]||{}).length||"");return m?(+m[1])*60+(+m[2]):0}
+function setCur(a,c){const d=durOf(a);if(!d)return;c.style.left=Math.min(100,100*a.currentTime/d)+"%"}
+function track(a,c){let on=false;const loop=()=>{setCur(a,c);if(on)requestAnimationFrame(loop)};
+ a.addEventListener("play",()=>{on=true;loop()});
+ ["pause","ended"].forEach(ev=>a.addEventListener(ev,()=>{on=false;setCur(a,c)}));
+ a.addEventListener("seeked",()=>setCur(a,c));a.addEventListener("timeupdate",()=>setCur(a,c))}
+track($("aud"),$("cur"));track($("baud"),$("bcur"));
+function mkFollow(au,sc,wr){let hold=0;["touchstart","wheel","mousedown"].forEach(ev=>sc.addEventListener(ev,()=>{hold=Date.now()+4000},{passive:true}));
+ const follow=()=>{const d=durOf(au);if(!d||Date.now()<hold)return;const x=wr.scrollWidth*Math.min(1,au.currentTime/d);sc.scrollLeft=x-sc.clientWidth/2};
+ let on=false;const lp=()=>{follow();if(on)requestAnimationFrame(lp)};
+ au.addEventListener("play",()=>{on=true;lp()});["pause","ended"].forEach(ev=>au.addEventListener(ev,()=>{on=false}))}
+mkFollow($("baud"),$("bsc"),$("bw"));mkFollow($("aud"),$("isc"),$("iw"));
+$("bimg").addEventListener("click",e=>{const r=$("bimg").getBoundingClientRect();const d=durOf($("baud"));if(!d)return;
+ $("baud").currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*d;$("baud").play().catch(()=>{})});
 let sx=null;$("img").addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
 $("img").addEventListener("touchend",e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)step(d<0?1:-1)});
 </script>
