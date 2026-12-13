@@ -9,38 +9,47 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#2f6b4f">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Sonagrammes">
-<meta name="claude:search" content="Petit moteur de recherche de sonagrammes d'oiseaux : on tape le nom d'une espèce (français ou latin) et la page ouvre directement la recherche xeno-canto filtrée sur les cris ou les chants, bonne qualité, France. Sobre, un champ de saisie et des boutons. Alternative à une ancienne page de sonagrammes par espèce.">
 <style>
 :root{--bg:#f6f5f1;--fg:#1d2a22;--mut:#5d6b62;--ac:#2f6b4f;--card:#fff;--bd:#d9d6cc}
 @media(prefers-color-scheme:dark){:root{--bg:#161b18;--fg:#e8ece9;--mut:#9aa8a0;--ac:#6fbf99;--card:#1f2622;--bd:#33403a}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,sans-serif}
 main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
 h1{font-size:1.3rem;margin:0 0 4px}
 p.sub{color:var(--mut);margin:0 0 16px;font-size:.92rem}
-input[type=text]{width:100%;font-size:1.1rem;padding:12px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg)}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
 .row label{font-size:.85rem;color:var(--mut);margin-right:2px}
-.seg{display:inline-flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden}
-.seg button{border:0;background:var(--card);color:var(--fg);padding:8px 12px;font-size:.9rem;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ac);color:#fff}
-#res{margin-top:10px}
 .item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;margin-bottom:8px}
 .item b{display:block}
 .item i{color:var(--mut);font-size:.85rem}
-a.go{background:var(--ac);color:#fff;text-decoration:none;padding:8px 12px;border-radius:6px;font-size:.9rem;white-space:nowrap}
-a.alt{color:var(--ac);font-size:.85rem;margin-left:10px;white-space:nowrap}
-.foot{margin-top:24px;font-size:.85rem;color:var(--mut)}
-.foot a{color:var(--ac)}
+.item button{background:var(--ac);color:#fff;border:0;border-radius:6px;padding:9px 13px;font-size:.9rem;white-space:nowrap}
+input[type=text]{width:100%;font-size:1.1rem;padding:11px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--card);color:var(--fg);padding:8px 10px;font-size:.88rem}
+.seg button[aria-pressed=true]{background:var(--ac);color:#fff}
+#sug{margin-top:10px}
+#view{display:none;margin-top:10px;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px}
+#title{font-weight:600}
+#title i{font-weight:400;color:var(--mut);font-size:.88rem;margin-left:6px}
+#img{width:100%;display:block;background:#000;border-radius:6px;margin:8px 0;min-height:120px;object-fit:contain}
+audio{width:100%}
+#meta{color:var(--mut);font-size:.85rem;margin:6px 0}
+.nav{display:flex;gap:8px;align-items:center;margin-top:8px}
+.nav button{flex:1;font-size:1.05rem;padding:13px;border:0;border-radius:8px;background:var(--ac);color:#fff}
+.nav span{min-width:64px;text-align:center;color:var(--mut)}
+#msg{margin-top:10px;color:var(--mut);font-size:.92rem}
+#msg a,.foot a{color:var(--ac)}
+details{margin-top:14px;font-size:.88rem;color:var(--mut)}
+details input{margin-top:6px;font-size:.95rem}
+.foot{margin-top:14px;font-size:.82rem;color:var(--mut)}
 </style>
 </head>
 <body>
 <main>
 <h1>Sonagramme rapide</h1>
-<p class="sub">Tape une espèce (français ou latin). Le bouton ouvre xeno-canto déjà filtré : le sonagramme s'affiche dans la liste.</p>
-<input id="q" type="text" placeholder="ex : grèbe castagneux, Tachybaptus…" autocomplete="off" autofocus>
+<p class="sub">Tape une espèce (français ou latin) : le sonagramme s'affiche ici, un à la fois.</p>
+<input id="q" type="text" placeholder="ex : grèbe castagneux, Tachybaptus…" autocomplete="off">
+<div id="sug"></div>
 <div class="row">
 <span><label>Son</label>
 <span class="seg" id="t"><button data-v="call" aria-pressed="true">Cris</button><button data-v="song" aria-pressed="false">Chants</button><button data-v="&quot;nocturnal flight call&quot;" aria-pressed="false">Vol nocturne</button><button data-v="" aria-pressed="false">Tous</button></span></span>
@@ -49,8 +58,19 @@ a.alt{color:var(--ac);font-size:.85rem;margin-left:10px;white-space:nowrap}
 <span><label>Zone</label>
 <span class="seg" id="z"><button data-v="cnt:France" aria-pressed="true">France</button><button data-v="area:europe" aria-pressed="false">Europe</button><button data-v="" aria-pressed="false">Monde</button></span></span>
 </div>
-<div id="res"></div>
-<p class="foot">Qualité A+B = « meilleure que C ». Liens non testés depuis mon environnement : si une recherche ne renvoie rien, passe la qualité sur « Toutes » ou la zone sur « Europe ».<br>
+<div id="msg"></div>
+<div id="view">
+<div id="title"></div>
+<img id="img" alt="Sonagramme">
+<audio id="aud" controls preload="none"></audio>
+<div id="meta"></div>
+<div class="nav"><button id="prev">&#9664;</button><span id="cnt"></span><button id="next">&#9654;</button></div>
+<div class="foot"><a id="xc" href="#" target="_blank" rel="noopener">Fiche de cet enregistrement sur xeno-canto</a></div>
+</div>
+<details id="set"><summary>Clé xeno-canto (facultative)</summary>
+<div>Facultative : avec une clé gratuite (compte xeno-canto, e-mail vérifié), un seul sonagramme s'affiche ici. Sans clé, un lien ouvre xeno-canto. La clé reste sur cet appareil.</div>
+<input id="key" type="text" placeholder="Coller la clé ici" autocomplete="off">
+</details>
 </main>
 <script>
 const SP=`Plongeon catmarin|Gavia stellata
@@ -235,22 +255,50 @@ Bruant proyer|Emberiza calandra
 Bruant des neiges|Plectrophenax nivalis
 Bruant lapon|Calcarius lapponicus`;
 const L=SP.split("\n").map(s=>{const[a,b]=s.split("|");return{fr:a,la:b}});
-const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[’']/g," ").trim();
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[\u2019']/g," ").trim();
+const $=id=>document.getElementById(id);
 const st={t:"call",qa:"q:A",z:"cnt:France"};
-function seg(id,k){document.getElementById(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
- [...b.parentNode.children].forEach(x=>x.setAttribute("aria-pressed",x===b));st[k]=b.dataset.v;render()})}
+let cur=null,list=[],idx=0,tok=0;
+function K(){try{return localStorage.getItem("xckey")||""}catch(e){return""}}
+$("key").value=K();
+$("key").addEventListener("input",()=>{try{localStorage.setItem("xckey",$("key").value.trim())}catch(e){}});
+function seg(id,k){$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ [...b.parentNode.children].forEach(x=>x.setAttribute("aria-pressed",x===b));st[k]=b.dataset.v;if(cur)go(cur)})}
 seg("t","t");seg("qa","qa");seg("z","z");
-function url(la){const p=[la];if(st.t)p.push("type:"+st.t);if(st.qa)p.push(st.qa);if(st.z)p.push(st.z);
+function card(x,label){const d=document.createElement("div");d.className="item";const t=document.createElement("div");const b=document.createElement("b");b.textContent=x.fr;const i=document.createElement("i");i.textContent=x.la||"nom hors liste";t.append(b,i);const bt=document.createElement("button");bt.textContent=label;bt.onclick=()=>go(x);d.append(t,bt);return d}
+function sug(){const v=norm($("q").value);const s=$("sug");s.innerHTML="";if(!v)return;
+ L.filter(x=>norm(x.fr).includes(v)||norm(x.la).includes(v)).slice(0,8).forEach(x=>s.appendChild(card(x,"Sonagrammes")));
+ const raw=$("q").value.trim();if(/^[A-Za-z]+ [a-z]+$/.test(raw))s.appendChild(card({fr:"Chercher « "+raw+" » tel quel",la:raw},"Ouvrir"))}
+$("q").addEventListener("input",sug);
+function abs(u){if(!u)return"";const i=u.indexOf("/sounds/");if(i>=0)return"https://xeno-canto.org"+u.slice(i);
+ if(u.startsWith("//"))return"https:"+u;return u.replace(/^http:/,"https:")}
+function fileUrl(u){if(!u)return"";if(u.startsWith("//"))return"https:"+u;return u.replace(/^http:/,"https:")}
+function fallback(x){const p=[x.la];if(st.t)p.push("type:"+st.t);if(st.qa)p.push(st.qa);if(st.z)p.push(st.z);
  return"https://xeno-canto.org/explore?query="+encodeURIComponent(p.join(" "))+"&view=3"}
-function sp(la){return"https://xeno-canto.org/species/"+la.replace(/ /g,"-")}
-function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function render(){const v=norm(document.getElementById("q").value);const r=document.getElementById("res");
- if(!v){r.innerHTML="";return}
- let m=L.filter(x=>norm(x.fr).includes(v)||norm(x.la).includes(v)).slice(0,8);
- let h=m.map(x=>`<div class="item"><div><b>${esc(x.fr)}</b><i>${esc(x.la)}</i></div><div><a class="go" href="${url(x.la)}" target="_blank" rel="noopener">Sonagrammes</a><a class="alt" href="${sp(x.la)}" target="_blank" rel="noopener">fiche espèce</a></div></div>`).join("");
- h+=`<div class="item"><div><b>Chercher « ${esc(document.getElementById("q").value.trim())} » tel quel</b><i>nom anglais ou latin, hors liste</i></div><a class="go" href="${url(document.getElementById("q").value.trim())}" target="_blank" rel="noopener">Ouvrir</a></div>`;
- r.innerHTML=h}
-document.getElementById("q").addEventListener("input",render);
+async function go(x){cur=x;const my=++tok;$("sug").innerHTML="";$("view").style.display="none";
+ const key=K();if(!key){$("msg").innerHTML="Sans clé xeno-canto : <a href='"+fallback(x)+"' target='_blank' rel='noopener'>ouvrir la liste de sonagrammes de « "+x.fr.replace(/</g,"")+" » sur xeno-canto</a>.<br>Pour voir un sonagramme à la fois ici, ajoute ta clé gratuite (rubrique en bas).";return}
+ $("msg").textContent="Recherche…";
+ const p=['sp:"'+x.la.toLowerCase()+'"'];if(st.t)p.push("type:"+st.t);if(st.qa)p.push(st.qa);if(st.z)p.push(st.z);
+ const u="https://xeno-canto.org/api/3/recordings?query="+encodeURIComponent(p.join(" "))+"&per_page=50&key="+encodeURIComponent(key);
+ try{const r=await fetch(u);if(my!==tok)return;
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const j=await r.json();if(j.error){throw new Error((j.error.message||j.message||"erreur"))}
+  list=(j.recordings||[]).filter(r=>r.sono);idx=0;
+  if(!list.length){$("msg").innerHTML="Aucun enregistrement. Essaie qualité « Toutes » ou zone « Europe ». <a href='"+fallback(x)+"' target='_blank' rel='noopener'>Voir sur xeno-canto</a>";return}
+  $("msg").textContent="";show(x)
+ }catch(e){if(my!==tok)return;$("msg").innerHTML="Recherche impossible ("+String(e.message).replace(/</g,"")+"). Vérifie la clé. <a href='"+fallback(x)+"' target='_blank' rel='noopener'>Ouvrir sur xeno-canto</a>"}}
+function show(x){const r=list[idx];$("view").style.display="block";
+ $("title").innerHTML="";$("title").append(x.fr);const i=document.createElement("i");i.textContent=x.la;$("title").append(i);
+ const s=r.sono||{};$("img").src=abs(s.med||s.large||s.small||s.full);
+ const a=$("aud");a.pause();a.src=fileUrl(r.file);
+ $("meta").textContent=[r.type,"qualité "+r.q,r.cnt,r.loc,r.date,r.rec].filter(Boolean).join(" · ");
+ $("cnt").textContent=(idx+1)+" / "+list.length;
+ $("xc").href=r.url?fileUrl(r.url):"https://xeno-canto.org/"+r.id;
+ const n=list[(idx+1)%list.length];if(n&&n.sono){new Image().src=abs(n.sono.med||n.sono.small)}}
+function step(d){if(!list.length)return;idx=(idx+d+list.length)%list.length;show(cur)}
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+let sx=null;$("img").addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
+$("img").addEventListener("touchend",e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)step(d<0?1:-1)});
 </script>
 </body>
 </html>
