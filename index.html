@@ -33,6 +33,16 @@ input[type=text]{width:100%;font-size:1.1rem;padding:11px;border:1px solid var(-
 #title i{font-weight:400;color:var(--mut);font-size:.88rem;margin-left:6px}
 #img{width:100%;display:block;background:#000;border-radius:6px;margin:8px 0;min-height:120px;object-fit:contain}
 audio{width:100%}
+#big{display:none;position:fixed;inset:0;z-index:10;background:#000;flex-direction:column}
+#big.on{display:flex}
+#bsc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+#bimg{display:block;height:100%;min-width:100%;width:auto;max-width:none;object-fit:contain}
+#bbar{display:flex;gap:8px;align-items:center;padding:8px;background:#111}
+#bbar button{border:0;border-radius:8px;background:var(--ac);color:#fff;padding:12px 16px;font-size:1.05rem}
+#bbar audio{flex:1;min-width:0}
+#bcnt{color:#bbb;font-size:.85rem;min-width:52px;text-align:center}
+#img{cursor:zoom-in}
+#zoom{margin-top:6px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:8px;padding:9px 12px;font-size:.9rem;width:100%}
 #meta{color:var(--mut);font-size:.85rem;margin:6px 0}
 .nav{display:flex;gap:8px;align-items:center;margin-top:8px}
 .nav button{flex:1;font-size:1.05rem;padding:13px;border:0;border-radius:8px;background:var(--ac);color:#fff}
@@ -62,11 +72,14 @@ details input{margin-top:6px;font-size:.95rem}
 <div id="view">
 <div id="title"></div>
 <img id="img" alt="Sonagramme">
+<button id="zoom">Agrandir le sonagramme</button>
 <audio id="aud" controls preload="none"></audio>
 <div id="meta"></div>
 <div class="nav"><button id="prev">&#9664;</button><span id="cnt"></span><button id="next">&#9654;</button></div>
 <div class="foot"><a id="xc" href="#" target="_blank" rel="noopener">Fiche de cet enregistrement sur xeno-canto</a></div>
 </div>
+<div id="big"><div id="bsc"><img id="bimg" alt="Sonagramme en grand"></div>
+<div id="bbar"><button id="bprev">&#9664;</button><span id="bcnt"></span><button id="bnext">&#9654;</button><audio id="baud" controls preload="none"></audio><button id="bclose">&#10005;</button></div></div>
 <details id="set"><summary>Clé xeno-canto (facultative)</summary>
 <div>Facultative : avec une clé gratuite (compte xeno-canto, e-mail vérifié), un seul sonagramme s'affiche ici. Sans clé, un lien ouvre xeno-canto. La clé reste sur cet appareil.</div>
 <input id="key" type="text" placeholder="Coller la clé ici" autocomplete="off">
@@ -294,9 +307,17 @@ function show(x){const r=list[idx];$("view").style.display="block";
  $("meta").textContent=[r.type,"qualité "+r.q,r.cnt,r.loc,r.date,r.rec].filter(Boolean).join(" · ");
  $("cnt").textContent=(idx+1)+" / "+list.length;
  $("xc").href=r.url?fileUrl(r.url):"https://xeno-canto.org/"+r.id;
+ if($("big").classList.contains("on"))fillBig();
  const n=list[(idx+1)%list.length];if(n&&n.sono){new Image().src=abs(n.sono.med||n.sono.small)}}
 function step(d){if(!list.length)return;idx=(idx+d+list.length)%list.length;show(cur)}
 $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+function fillBig(){const r=list[idx],q=r.sono||{};$("bimg").src=abs(q.full||q.large||q.med||q.small);
+ $("bcnt").textContent=(idx+1)+"/"+list.length;const b=$("baud"),a=$("aud");const f=fileUrl(r.file);if(b.getAttribute("src")!==f){b.pause();b.src=f}$("bsc").scrollLeft=0}
+function openBig(){if(!list.length)return;$("aud").pause();$("big").classList.add("on");fillBig()}
+function closeBig(){$("big").classList.remove("on");$("baud").pause()}
+$("zoom").onclick=openBig;$("img").onclick=openBig;$("bclose").onclick=closeBig;
+$("bprev").onclick=()=>step(-1);$("bnext").onclick=()=>step(1);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeBig()});
 let sx=null;$("img").addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
 $("img").addEventListener("touchend",e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)step(d<0?1:-1)});
 </script>
