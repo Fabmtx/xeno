@@ -54,6 +54,8 @@ audio{width:100%}
 .cur{position:absolute;top:0;bottom:0;left:0;width:2px;background:#ff3b30;box-shadow:0 0 3px #ff3b30;pointer-events:none}
 #bw{position:relative;height:100%;width:max-content;min-width:100%}
 #zoom{margin-top:6px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:8px;padding:9px 12px;font-size:.9rem;width:100%}
+#lic{font-size:.8rem;color:var(--mut);margin:0 0 6px}
+#lic a{color:var(--ac)}
 #meta{color:var(--mut);font-size:.85rem;margin:6px 0}
 .nav{display:flex;gap:8px;align-items:center;margin-top:8px}
 .nav button{flex:1;font-size:1.05rem;padding:13px;border:0;border-radius:8px;background:var(--ac);color:#fff}
@@ -86,11 +88,13 @@ details input{margin-top:6px;font-size:.95rem}
 <button id="zoom">Agrandir le sonagramme</button>
 <audio id="aud" controls preload="none"></audio>
 <div id="meta"></div>
+<div id="lic"></div>
 <div class="nav"><button id="prev">&#9664;</button><span id="cnt"></span><button id="next">&#9654;</button></div>
 <div class="foot"><a id="xc" href="#" target="_blank" rel="noopener">Fiche de cet enregistrement sur xeno-canto</a></div>
 </div>
 <div id="big"><div id="bsc"><div id="bw"><div class="fax" id="bfax"></div><img id="bimg" alt="Sonagramme en grand"><div class="cur" id="bcur"></div><div class="hl" id="bhl"></div><div class="vl" id="bvl"></div><div class="tag" id="btag"></div></div></div>
 <div id="bbar"><button id="bprev">&#9664;</button><span id="bcnt"></span><button id="bnext">&#9654;</button><audio id="baud" controls preload="none"></audio><button id="bclose">&#10005;</button></div></div>
+<p class="foot">Enregistrements et sonagrammes : <a href="https://xeno-canto.org" target="_blank" rel="noopener">xeno-canto.org</a>, selon la licence de chaque enregistrement. Usage non commercial.</p>
 <details id="set"><summary>Clé xeno-canto (facultative)</summary>
 <div>Facultative : avec une clé gratuite (compte xeno-canto, e-mail vérifié), un seul sonagramme s'affiche ici. Sans clé, un lien ouvre xeno-canto. La clé reste sur cet appareil.</div>
 <input id="key" type="text" placeholder="Coller la clé ici" autocomplete="off">
@@ -804,6 +808,10 @@ function show(x){const r=list[idx];$("view").style.display="block";
  const a=$("aud");a.pause();a.src=fileUrl(r.file);
  $("meta").textContent=[r.type,"qualité "+r.q,r.cnt,r.loc,r.date,r.rec].filter(Boolean).join(" · ");
  $("cnt").textContent=(idx+1)+" / "+list.length;
+ (function(){const L=$("lic");L.textContent="";let u=r.lic||"";if(u.startsWith("//"))u="https:"+u;
+  const m=/licenses\/([a-z-]+)\/([0-9.]+)/.exec(u);const a=document.createElement("a");a.target="_blank";a.rel="noopener";
+  a.href=/^https?:\/\//.test(u)?u:"https://xeno-canto.org/"+(r.id||"");a.textContent=m?"CC "+m[1].toUpperCase()+" "+m[2]:"licence";
+  L.append("Enregistrement de "+(r.rec||"?")+" · ",a," · xeno-canto.org")})();
  $("xc").href=r.url?fileUrl(r.url):"https://xeno-canto.org/"+r.id;
  if($("big").classList.contains("on"))fillBig();
  const n=list[(idx+1)%list.length];if(n&&n.sono){new Image().src=abs(n.sono.full||n.sono.med||n.sono.small)}}
